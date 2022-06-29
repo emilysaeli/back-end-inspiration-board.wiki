@@ -51,8 +51,42 @@ Error responses:
    
 
 ## PATCH /cards/<card_id>/like
+"Like" a card, by card ID. Increments the value of likes_count by 1 for the selected card.
+
+Expected response code: 200 OK
+
+Expected response: the updated card as a JSON object. For example, 
+```
+{
+    "card": {
+        "card_id": 5,
+        "likes_count": 1,
+        "message": "This is a test card, again."
+    }
+}
+```
+
+Error responses: 
+
+|Error|Response JSON|Meaning|
+|---|---|---|
+|400 Bad Request| {"msg": "Invalid Card ID <card_id>."}| The card ID provided in the request is an invalid format. Int required.|
+|404 Not Found| {"msg": "Card ID <card_id> does not exist." | The card ID provided in the request is not present in the database. |
+
 
 ## DELETE /cards/<card_id>
+Delete a card from the database, by ID. 
+
+Expected response code: 200 OK
+
+Expected response: {"details": "Card <card_id> successfully deleted."}
+
+Error responses: 
+
+|Error|Response JSON|Meaning|
+|---|---|---|
+|400 Bad Request| {"msg": "Invalid Card ID <card_id>."}| The card ID provided in the request is an invalid format. Int required.|
+|404 Not Found| {"msg": "Card ID <card_id> does not exist." | The card ID provided in the request is not present in the database. |
 
 
 
